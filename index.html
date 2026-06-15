@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== LANDING PAGE ==================== -->
+  <section id="landing-page" class="landing-page">
+    <div class="landing-content">
+      <div class="landing-hero">
+        <h1 class="landing-title">✈️ Trip Planner</h1>
+        <p class="landing-subtitle">Rencanakan perjalanan impianmu dengan lebih mudah.</p>
+        <blockquote id="travel-quote" class="travel-quote"></blockquote>
+        <button id="btn-start" class="btn btn-primary btn-large">
+          Mulai Merencanakan
+        </button>
+      </div>
+      <div class="landing-banner" aria-hidden="true">
+        <div class="banner-scene">
+          <span class="scene-cloud cloud-1">☁️</span>
+          <span class="scene-cloud cloud-2">☁️</span>
+          <span class="scene-plane">✈️</span>
+          <span class="scene-mountain">🏔️</span>
+          <span class="scene-palm">🌴</span>
+          <span class="scene-sun">🌅</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN APPLICATION ==================== -->
+  <div id="app" class="app hidden">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <span class="brand-icon">✈️</span>
+        <span class="brand-text">Trip Planner</span>
+      </div>
+      <ul class="navbar-menu">
+        <li>
+          <button class="nav-link active" data-page="dashboard">
+            📊 Dashboard
+          </button>
+        </li>
+        <li>
+          <button class="nav-link" data-page="history">
+            📋 Riwayat Perjalanan
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- ===== DASHBOARD PAGE ===== -->
+      <section id="page-dashboard" class="page active">
+
+        <!-- Countdown & Progress Header -->
+        <div class="dashboard-header">
+          <div id="countdown-box" class="countdown-box hidden">
+            <span class="countdown-icon">⏳</span>
+            <span id="countdown-text"></span>
+          </div>
+          <div class="prep-progress-box">
+            <div class="prep-progress-label">
+              <span>🎒 Persiapan:</span>
+              <span id="prep-percent">0% selesai</span>
+            </div>
+            <div class="progress-bar">
+              <div id="prep-progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <!-- 1. Destinasi -->
+          <article class="card card-destination">
+            <div class="card-header">
+              <h2>🗺️ Destinasi</h2>
+            </div>
+            <form id="destination-form" class="card-body">
+              <div class="form-group">
+                <label for="dest-name">Nama Destinasi</label>
+                <input type="text" id="dest-name" placeholder="Contoh: Liburan Bali" required>
+              </div>
+              <div class="form-group">
+                <label for="dest-location">Negara/Kota</label>
+                <input type="text" id="dest-location" placeholder="Contoh: Bali, Indonesia" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dest-depart">Tanggal Berangkat</label>
+                  <input type="date" id="dest-depart" required>
+                </div>
+                <div class="form-group">
+                  <label for="dest-return">Tanggal Pulang</label>
+                  <input type="date" id="dest-return" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                💾 Simpan Perjalanan
+              </button>
+            </form>
+            <!-- Daftar perjalanan aktif di dashboard -->
+            <div class="card-footer">
+              <div class="card-footer-header">
+                <h3>📌 Daftar Perjalanan</h3>
+                <button type="button" id="btn-new-trip" class="btn btn-secondary btn-small">
+                  ➕ Baru
+                </button>
+              </div>
+              <ul id="trip-list" class="trip-list"></ul>
+            </div>
+          </article>
+
+          <!-- 2. Budget Planner -->
+          <article class="card card-budget">
+            <div class="card-header">
+              <h2>💰 Budget Planner</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="budget-transport">🚗 Transportasi</label>
+                <input type="number" id="budget-transport" placeholder="0" min="0" data-budget="transport">
+              </div>
+              <div class="form-group">
+                <label for="budget-lodging">🏨 Penginapan</label>
+                <input type="number" id="budget-lodging" placeholder="0" min="0" data-budget="lodging">
+              </div>
+              <div class="form-group">
+                <label for="budget-food">🍽️ Makanan</label>
+                <input type="number" id="budget-food" placeholder="0" min="0" data-budget="food">
+              </div>
+              <div class="form-group">
+                <label for="budget-entertainment">🎡 Hiburan</label>
+                <input type="number" id="budget-entertainment" placeholder="0" min="0" data-budget="entertainment">
+              </div>
+              <div class="form-group">
+                <label for="budget-other">📦 Lain-lain</label>
+                <input type="number" id="budget-other" placeholder="0" min="0" data-budget="other">
+              </div>
+              <div class="budget-total">
+                <span>Total Budget Perjalanan</span>
+                <strong id="budget-total">Rp 0</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Checklist Barang -->
+          <article class="card card-checklist">
+            <div class="card-header">
+              <h2>🎒 Checklist Barang</h2>
+            </div>
+            <div class="card-body">
+              <form id="checklist-form" class="checklist-add-form">
+                <input type="text" id="checklist-input" placeholder="Tambah barang bawaan..." required>
+                <button type="submit" class="btn btn-secondary">➕</button>
+              </form>
+              <ul id="checklist-items" class="checklist-items"></ul>
+            </div>
+          </article>
+
+          <!-- 4. Itinerary Planner -->
+          <article class="card card-itinerary">
+            <div class="card-header">
+              <h2>📅 Itinerary Planner</h2>
+            </div>
+            <div class="card-body">
+              <form id="itinerary-form" class="itinerary-form">
+                <div class="form-group">
+                  <label for="itin-day">Hari/Tanggal</label>
+                  <input type="text" id="itin-day" placeholder="Contoh: Hari 1" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="itin-time">Jam</label>
+                    <input type="time" id="itin-time" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="itin-activity">Aktivitas</label>
+                    <input type="text" id="itin-activity" placeholder="Contoh: Berangkat ke bandara" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-secondary btn-block">
+                  ➕ Tambah Jadwal
+                </button>
+              </form>
+              <div id="itinerary-timeline" class="itinerary-timeline"></div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Export Button -->
+        <div class="export-section">
+          <button id="btn-export" class="btn btn-outline">
+            📥 Download Ringkasan
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== RIWAYAT PAGE ===== -->
+      <section id="page-history" class="page">
+        <div class="page-title">
+          <h2>📋 Riwayat Perjalanan</h2>
+          <p>Semua perjalanan yang pernah kamu rencanakan</p>
+        </div>
+        <div id="history-list" class="history-grid"></div>
+        <div id="history-empty" class="empty-state hidden">
+          <span class="empty-icon">🧳</span>
+          <p>Belum ada perjalanan tersimpan.</p>
+          <p>Mulai rencanakan perjalananmu di Dashboard!</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL DETAIL ==================== -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Detail Perjalanan</h2>
+        <button id="modal-close" class="modal-close" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
